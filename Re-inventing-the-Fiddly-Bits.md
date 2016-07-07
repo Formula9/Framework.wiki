@@ -8,6 +8,25 @@ Configuration, often an argument waiting to happen, is handled by the `Config` c
 
 The `Config` class can import configuration files of several type: **PHP**, **YAML** and **JSON**. Configurations can be loaded individually or by folder. Because I would rather leave configuration to its own class, I try to avoid using `Pimple Container` or `Illuminate Container` for that purpose.
 
+Sample use of Config:
+
+```php
+// this loads the connections configuration into an immutable attributes class
+$connections = new Attributes(
+    Config::createFromYaml(__DIR__ . '/config/connections.yml')
+);
+```
+
+-- or --
+
+```php
+// this loads all *.php configuration files (which must return an array) into
+// the Config object, which is stored in the Pimple Container.
+// Configuration keys are the filename (sans extension) of the file.
+// ie: app.php would result in $app['config']['app'] returning the array contents of app.php
+$app['config'] = Config::createFromFolder(ROOT . '<folder_name>/');
+```
+
 ## Containers
 
 I re-invented a container, but its not as bad as it seems.
@@ -37,3 +56,8 @@ $this->container->add([Filesystem::class, 'filesystem'], $app['filesystem']);
 $this->container->add([Composer::class, 'composer'], $app['composer']);
 $this->container->add(\Illuminate\Contracts\Container\Container::class, $app['illuminate.container']);
 ```
+
+Dynamic Dependency Injection (the business of collecting dependencies for controllers, other classes and closure/callables) is handled by the Formula Nine `Reflector` class. Also provided is the  `InjectingControllerServiceProvider` class for injecting dependencies into the `Symfony Controllers` used by Silex.
+
+# Views
+
