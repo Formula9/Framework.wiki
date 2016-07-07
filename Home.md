@@ -6,7 +6,7 @@ ___This exists to document various aspects of the Formula Nine framework. At som
 
 > What I cannot create, I do not understand. – Richard Feynman
 
-**Formula Nine** is yet another PHP framework. Creating frameworks seems to be a right of passage among a many developers. Perhaps breaking the mold, I have no expectations that this framework will be used by anyone but me. While I don't put myself in the rarefied company as the likes of Richard Feynman, I do believe in the quote above. Creating a thing requires understanding a large number of aspects and characteristics of the thing, and how and for what it is used. This is my motivation for developing yet another PHP framework.
+**Formula Nine** is yet another PHP framework. Creating frameworks seems to be a right of passage among many developers. Perhaps breaking the mold, I have no expectations that this framework will be used by anyone but me. While I don't put myself in the rarefied company as the likes of Richard Feynman, I do believe in the quote above. Creating a thing requires understanding a large number of aspects and characteristics of the thing, and how and for what it is used. This is my motivation for developing yet another PHP framework.
 
 And let's face it - unless you need an industrial-grade, corporately-vetted framework for your business (and many do, as I have in the past) then what does it matter what you use as long as it passes security muster? I have a simple solution for that: use a well-vetted package for things with which I care not to fool around.
 
