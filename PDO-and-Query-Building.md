@@ -1,14 +1,14 @@
 # NineBase and QueryBuilder
 
-`NineBase` is Formula Nine's PDO wrapper - and it's not complicated.
+NineBase is the framework PDO wrapper. It is not complicated.
 
 ## Components
 
-**NineBase** is comprised of the following components:
+NineBase wraps PDO, and embeds `Connections` and `QueryBuilder`.
 
 * `NineBase` - the `PDO` wrapper.
-* `Connections` - the Formula Nine connection manager.
-* `QueryBuilder` - the Opulence `QueryBuilder` with an added new `GenericQueryBuilder` for convenience.
+* `Connections` - the database connection manager.
+* `QueryBuilder` - the [Opulence QueryBuilder](https://github.com/opulencephp/querybuilders) with an added new `GenericQueryBuilder` for convenience.
 
 ### Using NineBase
 
