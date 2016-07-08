@@ -24,4 +24,4 @@ The Silex Framework and Pimple Container branch branch splits retain their origi
 
 I need the option of making changes that I do not wish to turn into pull requests, and I intend on misbehaving with the code in a manner that furthers the interests of the implementation.
 
-Reference: [Abridged Directory of Open Source Packages](https://github.com/Formula9/Framework/wiki/Abridge-Directory-of-Packages)
+Reference: [Open Source Packages and Licenses](https://github.com/Formula9/Framework/wiki/Abridge-Directory-of-Packages)
