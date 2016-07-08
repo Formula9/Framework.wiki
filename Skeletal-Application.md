@@ -52,11 +52,11 @@ Let's take a look at an example `boot.php` file.
 ```php
 $paths = include 'paths.php';
 
-include_once BOOT . 'app.php';
-include_once VENDOR . 'autoload.php';
+include_once $paths['boot'] . 'app.php';
+include_once $paths['vendor'] . 'autoload.php';
 
 // overload the environment from /.env and set error reporting levels
-(new \Dotenv\Dotenv(ROOT))->overload();
+(new \Dotenv\Dotenv($paths['root']))->overload();
 
 env('DEBUG') ? error_reporting(E_ALL) : error_reporting(0);
 
