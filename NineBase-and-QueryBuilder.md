@@ -22,9 +22,6 @@ return [
     'fetchClass'       => stdClass::class,
     'persistent'       => FALSE,
 
-    // the default database connection set
-    'default'          => env('DB_CONNECTION', 'sqlite'),
-
     // connection sets available to the application.
     'connections'      => [
 
