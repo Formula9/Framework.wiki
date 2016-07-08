@@ -16,19 +16,19 @@ An abridged directory of installed or embedded packages used by Formula Nine.
 
 |Package                                |Version             |License  |
 |---------------------------------------|--------------------|---------|
-|aura/sql (ExtendedPdo)                 |2.5.0               |BSD-2-Clause  |
-|formula9/core (Silex)                  |v1.0.1              |MIT  |
-|formula9/potion (Pimple)               |v1.0                |MIT  |
-|illuminate/container                   |~5.2                |MIT  |
-|illuminate/database                    |~5.2                |MIT  |
-|illuminate/events                      |~5.2                |MIT  |
-|illuminate/view                        |~5.2                |MIT  |
-|symfony/[*]                            |~3.0:~3.1           |MIT  |
-|twig/twig                              |~1.24.1             |BSD-3-Clause  |
-|vlucas/phpdotenv                       |dev-master          |BSD-3-Clause-Attribution  |
+|[aura/sql](https://github.com/auraphp/Aura.Sql) (ExtendedPdo) |2.5.0 |BSD-2-Clause  |
+|[formula9/core](https://github.com/Formula9/Core) (Silex) |v1.0.1|MIT  |
+|[formula9/potion](https://github.com/Formula9/Core) (Pimple)|v1.0|MIT  |
+|[illuminate/container](https://github.com/illuminate/container)|~5.2|MIT  |
+|[illuminate/database](https://github.com/illuminate/database)|~5.2|MIT  |
+|[illuminate/events](https://github.com/illuminate/events)|~5.2|MIT|
+|[illuminate/view](https://github.com/illuminate/view)|~5.2|MIT|
+|[symfony/[*]](https://github.com/symfony/symfony)|~3.0:~3.1|MIT  |
+|[twig/twig](http://twig.sensiolabs.org/)|~1.24.1|BSD-3-Clause  |
+|[vlucas/phpdotenv](https://github.com/vlucas/phpdotenv)|dev-master|BSD-3-Clause-Attribution  |
 
 #### Development/Debug Packages
 |Package                                |Version             |License  |
 |---------------------------------------|--------------------|---------|
-|psy/psysh                              |~0.7                |MIT  |
-|tracy/tracy                            |dev-master          |BSD-3-Clause, GPL-2.0, GPL-3.0  |
+|[psy/psysh](https://github.com/bobthecow/psysh) |~0.7|MIT  |
+|[tracy/tracy](https://github.com/nette/tracy)|dev-master|BSD-3-Clause, GPL-2.0, GPL-3.0  |
