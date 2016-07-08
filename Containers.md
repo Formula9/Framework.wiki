@@ -1,8 +1,8 @@
 ## Containers
 
-I re-invented a container, but its not as bad as it seems.
+Because **Formula Nine** supports both **Silex** (and **Symfony** by extension) and some **Laravel** packages, the framework employs both `Pimple Container` and `Illuminate Container`. This is accomplished through the `Forge` and `Nine\Container` classes. `Nine Container` is a knock-off of `Illuminate Container`. 
 
-Because **Formula Nine** supports both **Silex** (and **Symfony** by extension) and some **Laravel** packages, the framework employs both `Pimple Container` and `Illuminate Container`. This is accomplished through the `Forge` and `Nine\Container` classes. `Nine Container` is a knock-off of `Illuminate Container`. `F9\Application` extends `Silex\Application`, which itself extends from `Pimple Container`. However, `Forge` is compatible with `Illuminate Container` while encapsulating the **Silex** internal `Pimple Container` for the purpose of finding references in either (or both). So not really re-inventing - just re-imagining for a purpose.
+`F9\Application` extends `Silex\Application`, which itself extends from `Pimple Container`. However, `Forge` is compatible with `Illuminate Container` while encapsulating the **Silex** internal `Pimple Container` for the purpose of finding references in either (or both). So not really re-inventing - just re-imagining for a purpose.
 
 It is the intention within Formula Nine to separate, where possible, configuration from service locating from dependency injection. This is sometimes difficult to do considering a) how much Silex developers like storing configuration values in the container, and b) because Silex developers really enjoy using abstract names that are difficult to relate directly to the class they represent. Not that I'm looking down on anyone.
 
