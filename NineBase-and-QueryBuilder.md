@@ -47,7 +47,7 @@ return [
 ];
 ```
 
-An example using the execute() with the QueryBuilder
+An example using the `execute()` with the QueryBuilder
 ```php
 namespace Nine\Database;
 
@@ -71,6 +71,26 @@ The above example can be written fluently. For example:
 $db->connect('default')
    ->execute($db->query->select('*')->from('users')->where('id = 1'))
    ->collect();
+```
+
+Of course, you may also use a SQL string without the QueryBuilder:
+
+```php
+// the result will be the first returned record.
+$first = $db->connect('default')->query('select * from users where id = 1');
+
+// you can then use collect() to return the remaining results as a Collection
+$remainder = $db->collect();
+
+// or - use the result PDOStatement to do whatever you like:
+$statement = $db->getStatement();
+
+// ie:
+while ($next = $statement->fetch()) {
+    ...
+}
+
+// etc.
 ```
 
 ### Notes: 
