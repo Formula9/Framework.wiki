@@ -69,15 +69,16 @@ $query = $db->execute($db->query->select('*')->from('users')->where('id = 1'));
 $result = $db->collect();
 ``` 
 Notes: 
-    Where '$sql|Query' can be either an SQL string or the result of query->build()
+
+    Where `$sql|Query` can be either an SQL string or the result of `query->build()` and `parameters` is optional.
 
 #### Query
 * `collect()` returns a collection of the result(s)
-* `execute()` runs the query and returns the NineBase instance that ran it. (fluent)
-* `query($sql|Query)` runs the passed SQL string or query->build() result and returns the first fetched result.
+* `execute($sql|query[,parameters])` runs the query and returns the NineBase instance that ran it. (fluent)
+* `query($sql|Query[,parameters])` runs the passed SQL string or query->build() result and returns the first fetched result.
 * `query->build()` begins an SQL build session and returns an `instanceof` `Query` (Opulence).
-* `queryAll($sql|Query)` returns a `Collection` of one or more records.
-* `queryFirst($sql|Query)` limits the query to 1 record and returns the result.
+* `queryAll($sql|Query[,parameters])` returns a `Collection` of one or more records.
+* `queryFirst($sql|Query[,parameters])` limits the query to 1 record and returns the result.
 
 #### Manage
 * `connect(<connection_name>)` establishes a connection and returns the NineBase instance. (fluent)
