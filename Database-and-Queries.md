@@ -101,18 +101,23 @@ while ($next = $statement->fetch()) {
           and the binding `parameters` array is optional.
 
 #### Query Methods
-* `collect()` returns a collection of the result(s)
-* `execute($sql|query[,parameters])` runs the query and returns the NineBase instance that ran it. (fluent)
-* `query($sql|Query[,parameters])` runs the passed SQL string or query->build() result and returns the first fetched result.
-* `query->build()` begins an SQL build session and returns an `instanceof` `Query` (Opulence).
-* `queryAll($sql|Query[,parameters])` returns a `Collection` of one or more records.
-* `queryFirst($sql|Query[,parameters])` limits the query to 1 record and returns the result.
+
+|Method|Description|
+|------|-----------|
+|`collect()` |returns a collection of the result(s)|
+|`execute($sql|query[,parameters])|` |runs the query and returns the NineBase instance that ran it. (fluent)|
+|`query($sql|Query[,parameters])` |runs the passed SQL string or query->build() result and returns the first fetched result.|
+|`query->build()` |begins an SQL builder session and returns an `instanceof` `Query` (Opulence).|
+|`queryAll($sql|Query[,parameters])` |returns a `Collection` of one or more records.|
+|`queryFirst($sql|Query[,parameters])` |limits the query to 1 record and returns the result.|
 
 #### Management Methods
-* `connect(<connection_name>)` establishes a connection and returns the NineBase instance. (fluent)
-* `disconnect()` disconnects all connections.
-* `getConnection()` returns the connected Pdo|Aura\ExtendedPdo object.
-* `getConnectionName()` returns the string name of the connection. (ie: 'default')
-* `getConnections()` returns the embedded `Connections` object.
-* `getSql()` returns the last SQL string or `Query` object created or executed.
-* `getStatement()` returns the PDOStatement of the last query.
+|Method|Description|
+|------|-----------|
+|`connect(<connection_name>)` |establishes a connection and returns the NineBase instance. (fluent)|
+|`disconnect()` |disconnects all connections.|
+|`getConnection()` |returns the connected Pdo|Aura\ExtendedPdo object.|
+|`getConnectionName()` |returns the string name of the connection. (ie: 'default')|
+|`getConnections()` |returns the embedded `Connections` object.|
+|`getSql()` |returns the last SQL string or `Query` object created or executed.|
+|`getStatement()` |returns the PDOStatement of the last query.|
