@@ -1,14 +1,14 @@
 # NineBase and QueryBuilder
 
-`NineBase` is Formula Nine's PDO wrapper. PDO wrappers don't need to be complicated, and `NineBase` fits the bill.
+`NineBase` is Formula Nine's PDO wrapper - and it's not complicated.
 
 ## Components
 
 **NineBase** is comprised of the following components:
 
-`NineBase` - the PDO wrapper.
-`Connections` - the Formula Nine connection manager.
-'QueryBuilder` - the Opulence QueryBuilder with an added GenericQueryBuilder.
+* `NineBase` - the `PDO` wrapper.
+* `Connections` - the Formula Nine connection manager.
+* `QueryBuilder` - the Opulence `QueryBuilder` with an added new `GenericQueryBuilder` for convenience.
 
 ### Using NineBase
 
@@ -68,12 +68,21 @@ $query = $db->execute($db->query->select('*')->from('users')->where('id = 1'));
 // result can be treated as an array; ie - $result[0] is the first record.
 $result = $db->collect();
 ``` 
-Notes: 
+
+The above example can be written fluently. For example:
+
+```php
+$db->connect('default')
+   ->execute($db->query->select('*')->from('users')->where('id = 1'))
+   ->collect();
+```
+
+### Notes: 
 
     Where `$sql|Query` can be either an SQL string or the result of `query->build()` 
           and the binding `parameters` array is optional.
 
-#### Query
+#### Query Methods
 * `collect()` returns a collection of the result(s)
 * `execute($sql|query[,parameters])` runs the query and returns the NineBase instance that ran it. (fluent)
 * `query($sql|Query[,parameters])` runs the passed SQL string or query->build() result and returns the first fetched result.
@@ -81,7 +90,7 @@ Notes:
 * `queryAll($sql|Query[,parameters])` returns a `Collection` of one or more records.
 * `queryFirst($sql|Query[,parameters])` limits the query to 1 record and returns the result.
 
-#### Manage
+#### Management Methods
 * `connect(<connection_name>)` establishes a connection and returns the NineBase instance. (fluent)
 * `disconnect()` disconnects all connections.
 * `getConnection()` returns the connected Pdo|Aura\ExtendedPdo object.
