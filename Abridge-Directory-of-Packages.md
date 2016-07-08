@@ -1,5 +1,7 @@
 ### Abridged Directory of Packages
 
+An abridged directory of installed or embedded packages used by Formula Nine.
+
 #### Embedded Packages
 
 |Package                                |Version             |License  |
