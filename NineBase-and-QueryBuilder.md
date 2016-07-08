@@ -69,15 +69,21 @@ $query = $db->execute($db->query->select('*')->from('users')->where('id = 1'));
 $result = $db->collect();
 ``` 
 Notes: 
-`collect()` returns a collection of the result(s)
-`connect(<connection_name>)` establishes a connection and returns the NineBase instance. (fluent)
-`disconnect()` disconnects all connections.
-`execute()` runs the query and returns the NineBase instance that ran it. (fluent)
-`query($sql)` runs the passed SQL string or query->build() result and returns the first fetched result.
-`query->build()` begins an SQL build session and returns an `instanceof` `Query` (Opulence).
+    Where '$sql|Query' can be either an SQL string or the result of query->build()
 
-`getConnection()` returns the connected Pdo|Aura\ExtendedPdo object.
-`getConnectionName()` returns the string name of the connection. (ie: 'default')
-`getConnections()` returns the embedded `Connections` object.
-`getSql()` returns the last SQL string or `Query` object created or executed.
-`getStatement()` returns the PDOStatement of the last query.
+#### Query
+* `collect()` returns a collection of the result(s)
+* `execute()` runs the query and returns the NineBase instance that ran it. (fluent)
+* `query($sql|Query)` runs the passed SQL string or query->build() result and returns the first fetched result.
+* `query->build()` begins an SQL build session and returns an `instanceof` `Query` (Opulence).
+* `queryAll($sql|Query)` returns a `Collection` of one or more records.
+* `queryFirst($sql|Query)` limits the query to 1 record and returns the result.
+
+#### Manage
+* `connect(<connection_name>)` establishes a connection and returns the NineBase instance. (fluent)
+* `disconnect()` disconnects all connections.
+* `getConnection()` returns the connected Pdo|Aura\ExtendedPdo object.
+* `getConnectionName()` returns the string name of the connection. (ie: 'default')
+* `getConnections()` returns the embedded `Connections` object.
+* `getSql()` returns the last SQL string or `Query` object created or executed.
+* `getStatement()` returns the PDOStatement of the last query.
