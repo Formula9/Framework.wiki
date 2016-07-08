@@ -16,9 +16,10 @@ $connections = new Attributes(
 -- or --
 
 ```php
-// this loads all *.php configuration files (which must return an array) into
-// the Config object, which is stored in the Pimple Container.
+// this loads all *.php configuration files (which must return an array) 
+// into the Config object, which is stored in the Pimple Container.
 // Configuration keys are the filename (sans extension) of the file.
-// ie: app.php would result in $app['config']['app'] returning the array contents of app.php
+// ie: `app.php` would result in $app['config']['app'] returning the array 
+// contents of `app.php`
 $app['config'] = Config::createFromFolder(ROOT . '<folder_name>/');
 ```
