@@ -6,10 +6,10 @@ An abridged directory of installed or embedded packages used by Formula Nine.
 
 |Package                                |Version             |License  |
 |---------------------------------------|--------------------|---------|
-|Silex 2 Microframework|~2.0|[Silex License](https://github.com/silexphp/Silex/blob/master/LICENSE)|
-|Pimple DI/SL Container|~3.0|[Pimple License](https://github.com/silexphp/Pimple/blob/v3.0.2/LICENSE)|
-|Opulence QueryBuilders|~1.0|MIT|
-|Opulence Cache|~1.0|MIT|
+|[Silex 2 Microframework](http://silex.sensiolabs.org/)|~2.0|[Silex License](https://github.com/silexphp/Silex/blob/master/LICENSE)|
+|[Pimple DI/SL Container](http://pimple.sensiolabs.org/)|~3.0|[Pimple License](https://github.com/silexphp/Pimple/blob/v3.0.2/LICENSE)|
+|Opulence [QueryBuilders](https://github.com/opulencephp/docs/blob/master/database-query-builders.md)|~1.0|MIT|
+|Opulence [Cache](https://github.com/opulencephp/docs/blob/master/cache.md)|~1.0|MIT|
 
 
 #### Main Composer Packages
