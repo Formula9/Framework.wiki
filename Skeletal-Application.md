@@ -67,7 +67,7 @@ $app = \F9\Application\AppFactory::make($paths);
 **Sequence of events in boot.php:**
 
 1. Load the array of path information into `$paths`.
-2. Include the `app.php` function definitions file. This installs a minimum of functions either required or that should be available to the developer during boot.
+2. Include the `app.php` function definitions file. This installs a minimum of functions that are either required or that should be available to the developer during boot.
 3. Install vendor autoloading.
 4. Load the environment file (`/.env`).
 5. Set error reporting levels based on whether or not the app is in `DEBUG` mode.
