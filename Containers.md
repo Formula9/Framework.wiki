@@ -41,3 +41,8 @@ $this->container->add(\Illuminate\Contracts\Container\Container::class,
 ```
 
 Dynamic Dependency Injection (the business of collecting dependencies for controllers, other classes and closure/callables) is handled by the Formula Nine `Reflector` class. Also provided is the  `InjectingControllerServiceProvider` class for injecting dependencies into the `Symfony Controllers` used by Silex.
+
+## References
+
+1. [Illuminate/Container](https://laravel.com/docs/5.2/container)
+1. [Pimple/Pimple](https://github.com/silexphp/Pimple/blob/master/README.rst)
