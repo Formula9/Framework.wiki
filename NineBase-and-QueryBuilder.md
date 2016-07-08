@@ -1,0 +1,83 @@
+# NineBase and QueryBuilder
+
+`NineBase` is Formula Nine's PDO wrapper. PDO wrappers don't need to be complicated, and `NineBase` fits the bill.
+
+## Components
+
+**NineBase** is comprised of the following components:
+
+`NineBase` - the PDO wrapper.
+`Connections` - the Formula Nine connection manager.
+'QueryBuilder` - the Opulence QueryBuilder with an added GenericQueryBuilder.
+
+### Using NineBase
+
+Example configuration in `database.php`.
+
+```php
+return [
+    // fetch mode used by the PDO layer. Probably should not change,
+    // but have at it.
+    'fetch'            => PDO::FETCH_CLASS,
+    'fetchClass'       => stdClass::class,
+    'persistent'       => FALSE,
+
+    // the default database connection set
+    'default'          => env('DB_CONNECTION', 'sqlite'),
+
+    // connection sets available to the application.
+    'connections'      => [
+
+        'sqlite' => [
+            'driver'   => 'sqlite',
+            'database' => database_path() . '/database.sqlite',
+            'prefix'   => '',
+        ],
+        'default' => [
+            'driver'    => 'mysql',
+            'host'      => env('DB_HOST', 'localhost'),
+            'database'  => env('DB_DATABASE', 'database'),
+            'username'  => env('DB_USERNAME', 'username'),
+            'password'  => env('DB_PASSWORD', ''),
+            'charset'   => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix'    => '',
+            'strict'    => FALSE,
+            'logging'   => env('DEBUG') === TRUE,
+        ],
+        [...]
+    ]
+
+];
+```
+
+An example using the execute() with the QueryBuilder
+```php
+namespace Nine\Database;
+
+// create the database with connections
+$db = new NineBase(new Connections(config('database')));
+
+// connect to the default connection
+$db->connect('default');
+
+// query
+$query = $db->execute($db->query->select('*')->from('users')->where('id = 1'));
+
+// the result will be a Nine\Collections\Collection containing the result.
+// result can be treated as an array; ie - $result[0] is the first record.
+$result = $db->collect();
+``` 
+Notes: 
+`collect()` returns a collection of the result(s)
+`connect(<connection_name>)` establishes a connection and returns the NineBase instance. (fluent)
+`disconnect()` disconnects all connections.
+`execute()` runs the query and returns the NineBase instance that ran it. (fluent)
+`query($sql)` runs the passed SQL string or query->build() result and returns the first fetched result.
+`query->build()` begins an SQL build session and returns an `instanceof` `Query` (Opulence).
+
+`getConnection()` returns the connected Pdo|Aura\ExtendedPdo object.
+`getConnectionName()` returns the string name of the connection. (ie: 'default')
+`getConnections()` returns the embedded `Connections` object.
+`getSql()` returns the last SQL string or `Query` object created or executed.
+`getStatement()` returns the PDOStatement of the last query.
