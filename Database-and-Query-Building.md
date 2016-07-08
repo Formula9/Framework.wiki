@@ -7,12 +7,13 @@ NineBase is the framework PDO wrapper. [QueryBuilder](https://www.opulencephp.co
 NineBase wraps PDO, and embeds `Connections` for connection management, and `QueryBuilder` for fluently writing SQL queries.
 
 * `NineBase` - the `PDO` wrapper.
+* [`ExtendedPdo`](https://github.com/auraphp/Aura.Sql) PDO extension.
 * `Connections` - the database connection manager.
 * `QueryBuilder` - the [Opulence QueryBuilder](https://github.com/opulencephp/querybuilders) with an added new `GenericQueryBuilder` for convenience.
 
 ### Using NineBase
 
-Example configuration in `database.php`.
+Example configuration:
 
 ```php
 return [
@@ -47,7 +48,8 @@ return [
 ];
 ```
 
-An example using the `execute()` with the QueryBuilder
+#### Using `execute()` with QueryBuilder
+
 ```php
 namespace Nine\Database;
 
@@ -65,7 +67,7 @@ $query = $db->execute($db->query->select('*')->from('users')->where('id = 1'));
 $result = $db->collect();
 ``` 
 
-The above example can be written fluently. For example:
+#### Running Fluently
 
 ```php
 $db->connect('default')
@@ -73,7 +75,7 @@ $db->connect('default')
    ->collect();
 ```
 
-Of course, you may also use a SQL string without the QueryBuilder:
+#### Standard Queries
 
 ```php
 // the result will be the first returned record.
