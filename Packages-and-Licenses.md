@@ -17,14 +17,14 @@ An abridged directory of installed or embedded packages used by Formula Nine.
 |Package                                |Version             |License  |
 |---------------------------------------|--------------------|---------|
 |[aura/sql](https://github.com/auraphp/Aura.Sql) (ExtendedPdo) |2.5.0 |BSD-2-Clause  |
-|[formula9/core](https://github.com/Formula9/Core) (Silex) |v1.0.1|MIT  |
-|[formula9/potion](https://github.com/Formula9/Core) (Pimple)|v1.0|MIT  |
-|[illuminate/container](https://github.com/illuminate/container)|~5.2|MIT  |
-|[illuminate/database](https://github.com/illuminate/database)|~5.2|MIT  |
-|[illuminate/events](https://github.com/illuminate/events)|~5.2|MIT|
-|[illuminate/view](https://github.com/illuminate/view)|~5.2|MIT|
+|[formula9/core](https://github.com/Formula9/Core) ([Silex](https://github.com/silexphp/Silex)) |v1.0.1|MIT  |
+|[formula9/potion](https://github.com/Formula9/Core) ([Pimple](https://github.com/silexphp/Pimple))|v1.0|MIT  |
+|[illuminate/container](https://github.com/illuminate/container) ([Container](https://laravel.com/docs/5.2/container))|~5.2|MIT  |
+|[illuminate/database](https://github.com/illuminate/database) ([Database](https://laravel.com/docs/5.2/database))|~5.2|MIT  |
+|[illuminate/events](https://github.com/illuminate/events) ([Events](https://laravel.com/docs/5.2/events))|~5.2|MIT|
+|[illuminate/view](https://github.com/illuminate/view) ([Blade](https://laravel.com/docs/5.2/blade))|~5.2|MIT|
 |[symfony/[*]](https://github.com/symfony/symfony)|~3.0:~3.1|MIT  |
-|[twig/twig](http://twig.sensiolabs.org/)|~1.24.1|BSD-3-Clause  |
+|[twig/twig](https://github.com/twigphp/Twig) ([Twig](http://twig.sensiolabs.org/))|~1.24.1|BSD-3-Clause  |
 |[vlucas/phpdotenv](https://github.com/vlucas/phpdotenv)|dev-master|BSD-3-Clause-Attribution  |
 
 #### Development/Debug Packages
