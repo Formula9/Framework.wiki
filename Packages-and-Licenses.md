@@ -23,7 +23,7 @@ An abridged directory of installed or embedded packages used by Formula Nine.
 |[illuminate/database](https://github.com/illuminate/database) ([Database](https://laravel.com/docs/5.2/database))|~5.2|MIT  |
 |[illuminate/events](https://github.com/illuminate/events) ([Events](https://laravel.com/docs/5.2/events))|~5.2|MIT|
 |[illuminate/view](https://github.com/illuminate/view) ([Blade](https://laravel.com/docs/5.2/blade))|~5.2|MIT|
-|[symfony/[*]](https://github.com/symfony/symfony)|~3.0:~3.1|MIT  |
+|[symfony/*](https://github.com/symfony/symfony) ([Events](https://github.com/symfony/event-dispatcher), [Form](https://symfony.com/doc/current/components/form/index.html))|~3.0:~3.1|MIT  |
 |[twig/twig](https://github.com/twigphp/Twig) ([Twig](http://twig.sensiolabs.org/))|~1.24.1|BSD-3-Clause  |
 |[vlucas/phpdotenv](https://github.com/vlucas/phpdotenv)|dev-master|BSD-3-Clause-Attribution  |
 
