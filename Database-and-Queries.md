@@ -5,7 +5,7 @@ NineBase is the framework PDO wrapper. [QueryBuilder](https://www.opulencephp.co
 ## Table of Contents
 1. [Components](#components)
 1. [Using NineBase](#using-ninebase)
-1. [Using execute()](#using-execute)
+1. [Using execute](#using-execute)
   * [Executing Fluently](#executing-fluently)
   * [Standard Queries](#standard-queries)
 1. [Notes](#notes)
