@@ -2,7 +2,7 @@
 
 ___This exists to document various aspects of the Formula Nine framework. At some point I will link to proper documentation.___
 
-## But Why?
+## But Why Another Framework?
 
 > What I cannot create, I do not understand. – Richard Feynman
 
