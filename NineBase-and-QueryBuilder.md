@@ -24,7 +24,7 @@ return [
 
     // connection sets available to the application.
     'connections'      => [
-        'sqlite' => [
+        'test' => [
             'driver'   => 'sqlite',
             'database' => database_path() . '/database.sqlite',
             'prefix'   => '',
