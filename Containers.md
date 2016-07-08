@@ -13,19 +13,31 @@ By way of example:
 Typical Pimple charging:
 
 ```php
-$app['illuminate.container'] = function () { return $this->container; };
-$app['illuminate.events'] = function ($app) { return new IlluminateDispatcher($app['illuminate.container']); };
-$app['filesystem'] = function () { return new Filesystem(); };
-$app['composer'] = function ($app) { return new Composer($app['filesystem']); };
+$app['illuminate.container'] = function () { 
+    return $this->container; };
+
+$app['illuminate.events'] = function ($app) { 
+    return new IlluminateDispatcher($app['illuminate.container']); };
+
+$app['filesystem'] = function () { 
+    return new Filesystem(); };
+
+$app['composer'] = function ($app) { 
+    return new Composer($app['filesystem']); };
 ```
 
 Related Forge charging: (Note in this example, Forge interprets non-callable values as instances.)
 
 ```php
-// bind with the illuminate container (Forge, actually.)
-$this->container->add([Filesystem::class, 'filesystem'], $app['filesystem']);
-$this->container->add([Composer::class, 'composer'], $app['composer']);
-$this->container->add(\Illuminate\Contracts\Container\Container::class, $app['illuminate.container']);
+// bind with the illuminate container
+$this->container->add([Filesystem::class, 'filesystem'], 
+    $app['filesystem']);
+
+$this->container->add([Composer::class, 'composer'], 
+    $app['composer']);
+
+$this->container->add(\Illuminate\Contracts\Container\Container::class,
+    $app['illuminate.container']);
 ```
 
 Dynamic Dependency Injection (the business of collecting dependencies for controllers, other classes and closure/callables) is handled by the Formula Nine `Reflector` class. Also provided is the  `InjectingControllerServiceProvider` class for injecting dependencies into the `Symfony Controllers` used by Silex.
