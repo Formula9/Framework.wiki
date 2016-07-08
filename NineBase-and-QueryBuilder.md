@@ -70,7 +70,8 @@ $result = $db->collect();
 ``` 
 Notes: 
 
-    Where `$sql|Query` can be either an SQL string or the result of `query->build()` and `parameters` is optional.
+    Where `$sql|Query` can be either an SQL string or the result of `query->build()` 
+          and the binding `parameters` array is optional.
 
 #### Query
 * `collect()` returns a collection of the result(s)
