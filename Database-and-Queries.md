@@ -2,7 +2,18 @@
 
 NineBase is the framework PDO wrapper. [QueryBuilder](https://www.opulencephp.com/docs/1.0/database-query-builders) is a fluent SQL builder.
 
-## Components
+## Table of Contents
+1. [Components](#components)
+1. [Using NineBase](#using-ninebase)
+1. [Using execute()](#using-execute)
+  * [Executing Fluently](#executing-fluently)
+  * [Standard Queries](#standard-queries)
+1. [Notes](#notes)
+  * [Query Methods](#query-methods)
+  * [Management Methods](#management-methods)
+  
+
+<h2 id="components">Components</h2>
 
 NineBase wraps PDO, and embeds `Connections` for connection management, and `QueryBuilder` for fluently writing SQL queries.
 
@@ -11,7 +22,7 @@ NineBase wraps PDO, and embeds `Connections` for connection management, and `Que
 * `Connections` - the database connection manager.
 * `QueryBuilder` - the [Opulence QueryBuilder](https://github.com/opulencephp/querybuilders) with an added new `GenericQueryBuilder` for convenience.
 
-### Using NineBase
+<h3 id="using-ninebase">Using NineBase</h3>
 
 Example configuration:
 
@@ -48,7 +59,7 @@ return [
 ];
 ```
 
-#### Using `execute()` with QueryBuilder
+<h4 id="using-execute">Using `execute()` with QueryBuilder</h4>
 
 ```php
 namespace Nine\Database;
@@ -67,7 +78,7 @@ $query = $db->execute($db->query->select('*')->from('users')->where('id = 1'));
 $result = $db->collect();
 ``` 
 
-#### Running Fluently
+<h4 id="executing-fluently">Executing Fluently</h4>
 
 ```php
 $db->connect('default')
@@ -75,7 +86,7 @@ $db->connect('default')
    ->collect();
 ```
 
-#### Standard Queries
+<h4 id="standard-queries">Standard Queries</h4>
 
 ```php
 // the result will be the first returned record.
@@ -95,12 +106,11 @@ while ($next = $statement->fetch()) {
 // etc.
 ```
 
-### Notes: 
+<h3 id="notes">Notes:</h3>
 
-    Where `$sql|Query` can be either an SQL string or the result of `query->build()` 
-          and the binding `parameters` array is optional.
+> Where `$sql|Query` can be either an SQL string or the result of `query->build()` and the binding `parameters` array is optional.
 
-#### Query Methods
+<h4 id="query-methods">Query Methods</h4>
 
 |Method|Description|
 |------|-----------|
@@ -111,7 +121,8 @@ while ($next = $statement->fetch()) {
 |`queryAll($sql|Query[,parameters])` |returns a `Collection` of one or more records.|
 |`queryFirst($sql|Query[,parameters])` |limits the query to 1 record and returns the result.|
 
-#### Management Methods
+<h4 id="management-methods">Management Methods</h4>
+
 |Method|Description|
 |------|-----------|
 |`connect(<connection_name>)` |establishes a connection and returns the NineBase instance. (fluent)|
