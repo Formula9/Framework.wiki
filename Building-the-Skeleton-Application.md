@@ -1,4 +1,4 @@
-# Skeleton Application
+# Building the Skeleton Application
 
 ## Table of Contents
 
