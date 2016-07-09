@@ -73,6 +73,59 @@ $app = \F9\Application\AppFactory::make($paths);
 5. Set error reporting levels based on whether or not the app is in `DEBUG` mode.
 6. Set the `$app` variable to a newly created `Application` object.
 
+<h3 id="examining-the-pathsphp-file">Examining the paths.php file</h3>
+
+**boot/paths.php**:
+
+```php
+if ( ! defined('ROOT')) {
+    // one root to serve them all
+    define('ROOT', dirname(__DIR__) . '/');
+    
+    define('API',           ROOT      . 'app/api/');
+    define('APP',           ROOT      . 'app/');
+    define('BOOT',          ROOT      . 'boot/');
+    define('CACHE',         ROOT      . 'local/cache/');
+    define('CONFIG',        ROOT      . 'config/');
+    define('DOMAIN',        APP       . 'Actors/');
+    define('COMMANDS',      APP       . 'Console/Commands/');
+    define('DATABASE',      ROOT      . 'db/');
+    define('CONTROLLERS',   DOMAIN    . 'Controllers/');
+    define('LOGS',          ROOT      . 'local/logs/');
+    define('RESOURCES',     APP       . 'Resources/');
+    define('STORAGE',       ROOT      . 'local/storage/');
+    define('VENDOR',        ROOT      . 'vendor/');
+    define('VIEWS',         RESOURCES . 'views/');
+
+    /** relative paths */
+    define('ASSETS',                    '/resources/assets/');
+    define('FONTS',         ASSETS    . 'fonts/');
+    define('IMAGES',        ASSETS    . '/images/');
+    define('SCRIPTS',       ASSETS    . 'js/');
+    define('STYLESHEETS',   ASSETS    . 'css/');
+}
+
+return ($paths = [
+    'app'         => APP,
+    'api'         => API,
+    'boot'        => BOOT,
+    'boot.assets' => BOOT . 'assets/',
+    'cache'       => CACHE,
+    'config'      => CONFIG,
+    'controllers' => CONTROLLERS,
+    'database'    => DATABASE,
+    'db'          => DATABASE,
+    'logs'        => LOGS,
+    'public'      => ROOT . 'public/',
+    'resources'   => RESOURCES,
+    'root'        => ROOT,
+    'storage'     => STORAGE,
+    'vendor'      => VENDOR
+    'views'       => VIEWS,
+]);
+
+```
+
 <h2 id="directory-structure">Directory Structure</h2>
 
 The skeletal application uses the following directory structure:
