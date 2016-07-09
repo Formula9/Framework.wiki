@@ -7,7 +7,8 @@
     * [Configuration Files](#configuration-files) 
 3. [Boot Sequence](#boot-sequence)
     * [Examining `boot.php`](#examining-the-bootphp-file)
-4. [Directory Structure](#directory-structure)
+    * [Examining `paths.php`](#examining-the-pathsphp-file)
+      * [Directory Structure](#directory-structure)
 
 <h2 id="introduction">Introduction</h2>
 
@@ -126,9 +127,9 @@ return ($paths = [
 
 ```
 
-<h2 id="directory-structure">Directory Structure</h2>
+<h4 id="directory-structure">Directory Structure</h4>
 
-The skeletal application uses the following directory structure:
+The `paths.php` file contents define the general directory structure for the application. Editing the `paths.php` file allows you to move directories around, or crate new ones, according to your tastes and naming conventions. The above paths definition results in the following (expanded) directory structure:
 
 ```
 [root]
