@@ -51,8 +51,14 @@ Let's take a look at an example `boot.php` file.
 **boot/boot.php**:
 
 ```php
+use Auryn\CachingReflector;
+use Auryn\Injector;
+use F9\Application\Application;
+use F9\Container\Potion;
+
 $paths = include 'paths.php';
 
+// see composer.json "files" section for auto-included helper paths.
 include_once $paths['boot'] . 'app.php';
 include_once $paths['vendor'] . 'autoload.php';
 
@@ -61,8 +67,17 @@ include_once $paths['vendor'] . 'autoload.php';
 
 env('DEBUG') ? error_reporting(E_ALL) : error_reporting(0);
 
-// make the application
-$app = \F9\Application\AppFactory::make($paths);
+// debug: settings and timer
+if (env('DEBUG')) {
+    ini_set('xdebug.max_nesting_level', 3000);
+    ini_set('error_log', $paths['logs'] . 'php_error.log');
+}
+
+$potion = new Potion(new Injector(new CachingReflector()));
+
+$app = $potion->register(include $paths['boot'] . 'dic.php')
+    ->share(Application::class)
+    ->make(Application::class);
 ```
 
 **Sequence of events in boot.php:**
