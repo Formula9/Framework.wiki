@@ -48,10 +48,20 @@ $things = new Things;
 $things->enableSymbols();
 
 // store a scalar - this is valid
-$things->storeValue('db.connection',['dsn'=>'mysql:dbname=test;host=127.0.0.1', 'username'=>'test', 'passwd'=>'password']);
+$things->storeValue(
+    'db.connection',
+    [
+        'dsn'=>'mysql:dbname=test;host=127.0.0.1', 
+        'username'=>'test', 
+        'passwd'=>'password'
+    ]);
 
 // store a callable with a non-class result
-$things->storeValue('time', function ($<host_class_instance>) { return Carbon\Carbon::now()->toDayDateTimeString(); })
+$things->storeValue(
+    'time', 
+    function ($<host_class_instance>) { 
+        return Carbon\Carbon::now()->toDayDateTimeString(); 
+    })
 
 // invalid - $abstract is a class
 // throws an exception
