@@ -20,7 +20,19 @@ Internally, `WithSymbolStorage` accepts a callable in addition to scalars. This 
 One side effect of resolving a callable to validate its return type is that any callable must be executed at least once before it is usable. For example:
 
 ```php
+// store a callable that maintains a counter
+$thing->storeValue('counter', function () { static $counter = 1; return $counter++; });
 ```
+
+Everything seems fine until you use it the first time expecting ` 1 ` is the first return value.
+
+```php
+var_dump($thing->retrieveValue('counter'));
+// returns...
+int(2)
+```
+
+The reason for this is that `storeValue()` ran the callable once to validate its return value.
 
 > Note: Anonymous classes have not been fully tested.
 
