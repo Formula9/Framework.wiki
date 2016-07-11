@@ -76,8 +76,10 @@ $things->storeValue(
     });
 
 // also throws an exception
-$things->storeValue('view', function ($host_class) { 
-    return View::class; 
+$things->storeValue(
+    'view', 
+    function ($host_class) { 
+        return View::class; 
     });
 ```
 
