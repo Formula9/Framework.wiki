@@ -38,6 +38,7 @@ The reason for this is that `storeValue()` ran the callable once to validate its
 
 ## Example
 
+### Valid uses
 ```php
 class Things {
     use WithSymbolStorage;
@@ -62,7 +63,9 @@ $things->storeValue(
     function ($<host_class_instance>) { 
         return Carbon\Carbon::now()->toDayDateTimeString(); 
     })
-
+```
+### Invalid uses
+```php
 // invalid - $abstract is a class
 // throws an exception
 $things->storeValue(MyClass::class, ['connection' => 'sad-feet'));
