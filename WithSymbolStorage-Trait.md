@@ -69,8 +69,16 @@ $things->storeValue(MyClass::class, ['connection' => 'sad-feet'));
 
 // invalid - $value returns a class
 // throws an exception
-$things->storeValue('view', function ($host_class) { return new View($host_class->getViewPaths()); });
-$things->storeValue('view', function ($host_class) { return View::class; });
+$things->storeValue(
+    'view', 
+    function ($host_class) { 
+        return new View($host_class->getViewPaths()); 
+    });
+
+// also throws an exception
+$things->storeValue('view', function ($host_class) { 
+    return View::class; 
+    });
 ```
 
 ## Caveats
